@@ -66,15 +66,15 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    users = {
-      users.${cfg.user} = {
-        home = cfg.dataDir;
-        createHome = true;
-        isSystemUser = true;
-        group = cfg.group;
-      };
-      groups.${cfg.group} = { };
-    };
+    # users = {
+    #   users.${cfg.user} = {
+    #     home = cfg.dataDir;
+    #     createHome = true;
+    #     isSystemUser = true;
+    #     group = cfg.group;
+    #   };
+    #   groups.${cfg.group} = { };
+    # };
 
     services.postgresql = lib.mkIf cfg.enableDatabase {
       enable = true;
